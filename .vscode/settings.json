@@ -1,0 +1,14 @@
+{
+  "git.ignoreLimitWarning": true,
+  "dotnet.defaultSolution": "Restore.slnx",
+  "editor.snippetSuggestions": "top",
+  "editor.tabCompletion": "on",
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "off"
+  },
+  "[csharp]": {
+    "editor.formatOnSave": true
+  }
+}

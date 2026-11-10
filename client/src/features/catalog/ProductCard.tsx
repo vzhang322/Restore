@@ -1,6 +1,8 @@
 import { Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
 import { Link } from "react-router-dom"
 import type { Product } from "../../app/model/product"
+import { useAddBasketItemMutation } from "../basket/basketApi"
+import { currencyFormat } from "../../lib/util"
 
 type Props = {
   product: Product
@@ -8,6 +10,7 @@ type Props = {
 
 
 export default function ProductCard({product}: Props) {
+  const [addBasketItem, {isLoading}] = useAddBasketItemMutation();
   return (
     <Card 
     elevation = {3}
@@ -35,13 +38,16 @@ export default function ProductCard({product}: Props) {
         <Typography 
         variant = "h6"
         sx = {{color: 'secondary.main'}}>
-          ${(product.price / 100).toFixed(2)}
+          {currencyFormat(product.price)}
         </Typography>
       </CardContent>
       <CardActions
           sx={{justifyContent: 'space-between'}}
       >
-          <Button>Add to cart</Button>
+          <Button 
+             disabled = {isLoading}
+             onClick={() => addBasketItem({product, quantity: 1})}
+            >Add to cart</Button>
           <Button component={Link} to={`/catalog/${product.id}`}>View</Button>
       </CardActions>
     </Card>

@@ -37,11 +37,11 @@ export const baseQueryWithErrorHandling = async (args: string | FetchArgs, api: 
           else toast.error(responseData.title);
           break;
         case 401:
-          if(typeof responseData === 'object' && 'title' in responseData)
+          if(responseData && typeof responseData === 'object' && 'title' in responseData)
              toast.error(responseData.title);
           break;
         case 404:
-          if(typeof responseData === 'object' && 'title' in responseData)
+          if(responseData && typeof responseData === 'object' && 'title' in responseData)
              router.navigate('/not-found');
           break;
         case 500:
